@@ -88,7 +88,8 @@ img {
 }
 
 .brand,
-.site-nav {
+.site-nav,
+.mobile-header-cta {
   display: flex;
   align-items: center;
 }
@@ -127,6 +128,10 @@ img {
   border-radius: 999px;
   font-weight: 900;
   box-shadow: 0 12px 28px rgba(255, 90, 47, 0.24);
+}
+
+.mobile-header-cta {
+  display: none;
 }
 
 .section-shell {
@@ -332,6 +337,7 @@ p {
 .button:focus-visible,
 .site-nav a:focus-visible,
 .brand:focus-visible,
+.mobile-header-cta:focus-visible,
 .official-inline-link:focus-visible,
 .faq-list summary:focus-visible {
   outline: 3px solid rgba(255, 90, 47, 0.34);
@@ -1641,7 +1647,7 @@ figcaption strong {
 @media (max-width: 560px) {
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .section-shell,
@@ -1650,9 +1656,13 @@ figcaption strong {
   }
 
   .site-header {
+    position: sticky;
+    top: 0;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
+    flex-direction: row;
     padding: 12px 14px;
   }
 
@@ -1662,6 +1672,37 @@ figcaption strong {
 
   .site-nav {
     display: none;
+  }
+
+  #about-scbt,
+  #product,
+  #pricing,
+  #faq,
+  #authority {
+    scroll-margin-top: 68px;
+  }
+
+  .mobile-header-cta {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 9px 13px;
+    color: #fff;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 8px 20px rgba(255, 90, 47, 0.22);
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .mobile-header-cta:hover {
+    background: var(--accent-dark);
+  }
+
+  .brand-mark {
+    width: 56px;
   }
 
   .hero-copy {
